@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literary Bridge · 문학 번역실</title>
+<style>
+*{box-sizing:border-box}body{background:#101113;color:#f0efec;font:16px/1.65 system-ui,sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}main,header{max-width:900px;margin:auto;padding:24px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #343539}strong{font: bold 23px Georgia}i,small,.purple{color:#baaaff}small{font-size:13px;letter-spacing:.04em}button,select,textarea{font:inherit;color:inherit;background:#242529;border:1px solid #414248;border-radius:10px;padding:9px 14px}button,select,label{cursor:pointer}button:hover,label:hover{border-color:#b8a5ff}button.on,.primary{background:#c4b6ff;color:#1a1433;border-color:transparent;font-weight:650}nav{display:flex;gap:6px;flex-wrap:wrap}nav button,header button{font-size:14px}article{background:#1c1d20;border:1px solid #37383d;border-radius:20px;padding:clamp(16px,3vw,30px);margin:18px 0}h1{font-size:clamp(23px,4vw,32px);line-height:1.45;margin:10px 0 18px;letter-spacing:-.04em}h2{font-size:21px;margin:0 0 6px}p,summary{color:#bcbcc6;margin:6px 0 14px}label{display:flex;align-items:center;gap:12px;border:1px solid #393a40;border-radius:11px;padding:14px;margin:9px 0;font-size:18px}label:has(:checked){background:#2c273c;border-color:#ae97ff}input{accent-color:#b299ff;width:18px;height:18px;flex-shrink:0}hr{border:0;border-top:1px solid #404147;margin:24px 0}aside{padding:16px;background:#101114;border-radius:12px;margin:15px 0}textarea{width:100%;display:block;margin:10px 0 16px;resize:vertical;background:#151619}summary{cursor:pointer}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cols article{margin:0;padding:16px}footer{color:#999ba8;font-size:13px;margin:24px 0}button:disabled{opacity:.45;cursor:default}select{max-width:100%}@media(max-width:650px){.cols{grid-template-columns:1fr}header,main{padding:16px}label{font-size:16px}}@media print{button,nav,footer,select{display:none}*{color:black!important;background:white!important}}
+</style>
+<style>button{margin:4px}article{padding:22px}#msg{position:sticky;bottom:8px;background:#352d51;border-radius:10px;padding:10px;z-index:2}#msg:empty{display:none}input[type=password]{width:155px;height:38px;background:#19191d;color:white;border:1px solid #555;border-radius:8px;padding:8px}a{color:#cbbeff}pre{white-space:pre-wrap;font:inherit}textarea{margin-bottom:6px}fieldset{border:none;padding:0;margin:0;min-width:0}</style>
+<header><strong><i>◫</i> Literary Bridge</strong><small>개인 번역실 · KO → EN</small></header><main><div class="bar"><select id="group" aria-label="장면"></select><input type="password" id="pin" placeholder="수업 코드" aria-label="수업 코드"></div>
+<fieldset id="panel">
+<article><small>01　 원문 읽기　 /　 KO → EN</small><h2>어떤 표현을 살릴까요?</h2>
+<p>난쏘공 연계 창작 예문입니다. 원하는 작품의 한국어 원문으로 교체하세요.</p>
+<textarea id="source" rows="3" aria-label="한국어 원문"></textarea>
+<textarea id="phrase" rows="1" placeholder="원문에서 드래그하거나 구절 입력"></textarea>
+<button onclick="run('words')">표현 후보 3개 보기</button><div id="options"></div>
+<hr><small>TATOEBA　 /　 영문 예문 탐색</small><p>후보를 선택하거나 영어 표현을 직접 입력하세요. 검색은 수업 코드 없이 가능합니다.</p>
+<textarea rows="1" id="term" aria-label="검색어" oninput="clearRows()"></textarea>
+<button onclick="lookup()">실제 용례 검색</button> <button id="explain" onclick="explain()">한국어 해석과 의미 분석</button>
+<div id="rows"></div><p>사용자 기여 예문입니다. 특정 국가의 일반적 인식이나 사용 빈도를 대표하지 않습니다.</p>
+<div id="follow" hidden><textarea id="reason" placeholder="이 표현을 고른 이유"></textarea><button onclick="run('ask')">내 선택에 대한 질문 받기</button><aside id="question"></aside></div></article>
+<article><small>02　 번역 작업실</small><h2>내 영어로 옮기기</h2>
+<textarea id="english" rows="4" placeholder="Write your translation here."></textarea>
+<button class="primary" onclick="run('check')">문법 자동 교정 후 역번역 →</button><button onclick="run('raw')">그대로 역번역</button>
+<div id="original"></div><button id="undo" hidden onclick="setEnglish(r.before)">교정 전 복원</button></article>
+<article id="result" hidden><small>03　 의미 확인</small><div class="cols" id="compare"></div><pre id="feedback"></pre><button onclick="run('compare')">차이 다시 분석</button>
+<textarea id="note" placeholder="어떤 의미를 유지하거나 바꿨나요? 그 이유는?"></textarea><button class="primary" onclick="finish()">최종본 저장</button></article>
+<details><summary>번역 이력</summary><div id="history"></div></details></fieldset>
+<pre id="saved"></pre><div id="msg" role="status"></div>
+<footer>브라우저별 저장 · 요청 시 해당 문장과 입력 내용이 Gemini로 전송됩니다. 개인정보는 입력하지 마세요. AI의 의미 분석은 참고용입니다.</footer></main>
+<script>
+const data=[['단어 탐구','사람들은 그를 난장이라고 불렀다.'],['철거 통지','그들은 우리 집을 허물었다.'],['입주권','우리는 결국 입주권을 팔았다.'],['자유 번역','']]
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let db={},r,g,p
+try{db=JSON.parse(localStorage.solo8||'{}')}catch{}
+const fields=['source','phrase','reason','english','note'],msg=t=>$('msg').textContent=t
+$('group').innerHTML=data.map((a,i)=>'<option>'+(i+1)+'장면 · '+a[0]+'</option>').join('')
+function save(){try{localStorage.solo8=JSON.stringify(db)}catch{msg('저장 공간을 확인하세요.')}}
+function load(){$('term').value='dwarf';clearRows();g=$('group').selectedIndex;p=0;r=db[g+'-'+p]??={source:db['src'+g]??data[g][1],history:[]};fields.forEach(k=>$(k).value=r[k]||'');msg('');paint();}
+function cards(arr){return arr.map(([a,b])=>'<article><small>'+a+'</small><pre>'+esc(b)+'</pre></article>').join('')}
+function paint(){drawCorpus();$("saved").textContent=r.final?"저장된 최종본\n"+r.final:"";
+ $('options').innerHTML=(r.options||[]).map((o,i)=>'<label><input type="radio" name="opt" '+(r.choice===o.en?'checked':'')+' onchange="pick('+i+')"><span>'+esc(o.en)+'<br><small>'+esc(o.ko)+'</small></span></label>').join('')
+ $('follow').hidden=!r.choice;$('question').textContent=r.question||'선택 이유를 입력하면 후속 질문을 받을 수 있어요.'
+ $('result').hidden=!r.back;$('undo').hidden=!r.before
+ $('original').textContent=r.before?'교정 전 · '+r.before:''
+ $('compare').innerHTML=cards([['한국어 원문',r.source],['영어 번역',r.english],['한국어 역번역',r.back]])
+ $('feedback').textContent=r.feedback||''
+ $('history').innerHTML=r.history.map(h=>'<pre>'+esc(h)+'</pre>').join('<hr>')
+}
+function pick(i){$("term").value=r.options[i].en;clearRows();r.choice=r.options[i].en;r.reason=r.question=$('reason').value='';save();paint();lookup()}
+function edit(k){
+ r[k]=$(k).value
+ if(k==='source'||k==='phrase')clearRows();if(k==='source'){db['src'+g]=r.source;r.phrase=$('phrase').value=''}
+ if(['source','phrase'].includes(k)){r.options=[];r.choice=r.reason=$('reason').value=''}
+ if(k!=='note')r.question=''
+ if(['source','english'].includes(k)){r.back=r.feedback=r.before=r.note=$('note').value=''}
+ save();paint()
+}
+function setEnglish(t){$('english').value=t;edit('english')}
+fields.forEach(k=>$(k).oninput=()=>edit(k))
+$('source').onselect=e=>{let t=e.target,s=t.value.slice(t.selectionStart,t.selectionEnd).trim();if(s&&s!==r.phrase){$('phrase').value=s;edit('phrase')}}
+async function api(action,keys){
+ let b={action};for(let k of keys){if(!r[k]?.trim())throw Error('먼저 원문과 해당 입력란을 채워 주세요.');b[k]=r[k]}
+ let a=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json','x-class-code':$('pin').value},body:JSON.stringify(b)})
+ let v=await a.json().catch(()=>({error:'Vercel 서버가 필요해요. 오프라인에서는 키 없는 데모를 열어 주세요.'}))
+ if(v.error)throw Error(v.error);return v
+}
+async function run(a){
+ const lock=b=>['panel','group','pin'].forEach(k=>$(k).disabled=b)
+ if(!$('pin').value)return msg('상단에 수업 코드를 입력하거나 키 없는 데모를 선택하세요.')
+ lock(true);msg('표현을 살펴보고 있어요…')
+ try{
+ if(a==='words'){r.options=(await api(a,['source','phrase'])).options;r.choice=r.question=r.reason=$('reason').value=''}
+ else if(a==='ask')r.question=(await api(a,['source','phrase','choice','reason'])).question
+ else{
+ if(!r.source.trim())throw Error('한국어 원문을 입력하세요.')
+ if(a==='check'){
+ msg('문법과 철자를 교정하고 있어요…')
+ let old=r.english,t=(await api('fix',['english'])).text
+ if(old!==t){setEnglish(t);r.before=old;paint()}
+ }
+ if(a!=='compare'){msg('영어만 보고 역번역하고 있어요…');r.back=(await api('back',['english'])).text;r.feedback='';paint()}
+ msg('원문과 역번역을 비교하고 있어요…')
+ let x=await api('compare',['source','english','back'])
+ r.feedback=[x.kept,x.change,x.question].join('\n\n')
+ r.history.unshift([r.before,r.english,r.back].filter(Boolean).join(' → '));$('result').scrollIntoView()
+ }
+ msg('')
+ }catch(e){msg(e.message)}finally{save();paint();lock(false)}
+}
+function finish(){if(!r.note.trim())return msg('유지하거나 수정한 근거를 써 주세요.');r.final=[r.source,r.english,r.back,r.note].join('\n\n');paint();msg('최종본을 저장했어요.');save()}
+let rows=[],details=[],busy=false
+function clearRows(){rows=[];details=[];drawCorpus()}
+function drawCorpus(){
+ $('explain').disabled=!rows.length
+ $('rows').innerHTML=rows.map((x,i)=>{const a=details[i];return '<aside><b>'+esc(x.text)+'</b><br><small><a target="_blank" rel="noopener" href="https://tatoeba.org/en/sentences/show/'+Number(x.id)+'">Tatoeba #'+Number(x.id)+' · '+esc(x.owner)+'</a> · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a></small>'+(a?'<hr>AI 해석<p>'+esc(a.ko)+'</p>문장 속 의미<p>'+esc(a.sense)+'</p>예상 독자 반응<p>'+esc(a.effect)+'</p>':'')+'</aside>'}).join('')
+}
+function freeze(v){busy=v;for(let k of ['group','panel','pin'])$(k).disabled=v}
+async function lookup(){
+ if(busy)return
+ freeze(true);clearRows();msg('Tatoeba에서 찾는 중…')
+ try{const res=await fetch('/api/corpus?q='+encodeURIComponent($('term').value));const v=await res.json();if(v.error)throw Error(v.error);rows=v.rows;drawCorpus();msg(rows.length?'':'일치하는 예문이 없어요. 더 짧은 표현으로 검색하세요.')}
+ catch(e){msg(e.message)}finally{freeze(false)}
+}
+async function explain(){
+ if(!$('pin').value)return msg('상단에 수업 코드를 입력하세요.')
+ freeze(true);msg('예문을 분석하고 있어요…')
+ try{const res=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json','x-class-code':$('pin').value},body:JSON.stringify({action:'usage',choice:$('term').value,examples:JSON.stringify(rows.map(x=>x.text))})});const v=await res.json();if(v.error)throw Error(v.error);details=v.items;drawCorpus();msg('')}
+ catch(e){msg(e.message)}finally{freeze(false)}
+}
+$('group').onchange=load;load()
+</script></html>
