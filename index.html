@@ -1,109 +1,102 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Literary Bridge · 문학 번역실</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Literary Bridge · 문학 번역실</title>
 <style>
-*{box-sizing:border-box}body{background:#101113;color:#f0efec;font:16px/1.65 system-ui,sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}main,header{max-width:900px;margin:auto;padding:24px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #343539}strong{font: bold 23px Georgia}i,small,.purple{color:#baaaff}small{font-size:13px;letter-spacing:.04em}button,select,textarea{font:inherit;color:inherit;background:#242529;border:1px solid #414248;border-radius:10px;padding:9px 14px}button,select,label{cursor:pointer}button:hover,label:hover{border-color:#b8a5ff}button.on,.primary{background:#c4b6ff;color:#1a1433;border-color:transparent;font-weight:650}nav{display:flex;gap:6px;flex-wrap:wrap}nav button,header button{font-size:14px}article{background:#1c1d20;border:1px solid #37383d;border-radius:20px;padding:clamp(16px,3vw,30px);margin:18px 0}h1{font-size:clamp(23px,4vw,32px);line-height:1.45;margin:10px 0 18px;letter-spacing:-.04em}h2{font-size:21px;margin:0 0 6px}p,summary{color:#bcbcc6;margin:6px 0 14px}label{display:flex;align-items:center;gap:12px;border:1px solid #393a40;border-radius:11px;padding:14px;margin:9px 0;font-size:18px}label:has(:checked){background:#2c273c;border-color:#ae97ff}input{accent-color:#b299ff;width:18px;height:18px;flex-shrink:0}hr{border:0;border-top:1px solid #404147;margin:24px 0}aside{padding:16px;background:#101114;border-radius:12px;margin:15px 0}textarea{width:100%;display:block;margin:10px 0 16px;resize:vertical;background:#151619}summary{cursor:pointer}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cols article{margin:0;padding:16px}footer{color:#999ba8;font-size:13px;margin:24px 0}button:disabled{opacity:.45;cursor:default}select{max-width:100%}@media(max-width:650px){.cols{grid-template-columns:1fr}header,main{padding:16px}label{font-size:16px}}@media print{button,nav,footer,select{display:none}*{color:black!important;background:white!important}}
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#163b35;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:14px 4%;background:#113f37;color:#fff}header strong{font:bold 23px Georgia;margin-right:auto;display:flex;align-items:center;gap:12px}button,select,input,textarea{border:1px solid #ccd6ce;border-radius:9px;background:#fff;color:inherit;font:inherit;padding:9px 14px}button{cursor:pointer;font-weight:600;font-size:15px}button:hover{box-shadow:0 0 0 2px #dbab61}button:disabled{opacity:.45}header button,nav button{background:transparent;border-color:#ffffff44;color:white}.go{background:#176452;color:white;border:0}.gold{background:#ffda94;color:#173d34;border:none}input,textarea,select{width:100%;margin:6px 0 14px}textarea{resize:vertical;min-height:80px}main{width:min(1160px,93%);margin:3vh auto 104px}h1,h2,h3,p{margin:0 0 12px}h1{letter-spacing:-.05em;font-size:clamp(26px,3vw,42px)}h2{font-size:23px}h3{font-size:18px}p{color:#516860}small,.eyebrow{font-size:13px;letter-spacing:.04em;color:#57716a;font-weight:650}.eyebrow{margin-bottom:10px;letter-spacing:.12em}article{border:1px solid #dedfd4;background:#fffefa;border-radius:18px;padding:clamp(18px,2vw,30px);margin:12px 0;min-width:0;box-shadow:0 5px 18px #102b2005}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}aside,blockquote{padding:16px 20px;background:#e7f1eb;border-radius:12px;margin:12px 0;white-space:pre-line}blockquote{font:clamp(20px,2vw,27px)/1.65 Georgia,"Batang",serif;background:#f3efdf;white-space:pre-line}.warn{background:#fbe9df;color:#8e432d}.tag,mark{background:#ffe0a3;color:#244637;border-radius:6px;padding:3px 7px}.tag{font-size:13px;font-weight:bold}summary{cursor:pointer;font-weight:bold}details{padding:10px 0;border-bottom:1px solid #dce2d9}a{color:#21715f}nav{background:#103d35;color:white;position:fixed;bottom:0;left:0;width:100%;padding:12px 4%;z-index:5}nav b{margin-right:auto}progress{accent-color:#deaa56}nav progress{width:18vw}#notice:not(:empty){position:fixed;bottom:82px;left:5%;right:5%;padding:14px;background:#ffe6ba;border-radius:14px;z-index:10}.metric{font-size:32px;font-weight:bold;display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid article{padding:15px}.text{white-space:pre-wrap}del{color:#9e5139}ins{color:#167856}body.demo main{max-width:1100px}body.demo article{font-size:clamp(16px,1.4vw,21px)}.hero{background:#154a40;color:white}.hero p{color:#d4e6de}.right{margin-left:auto}hr{border:0;border-top:1px solid #d7dfd8;margin:18px 0}
+@media(max-width:740px){section{display:block}.grid{grid-template-columns:1fr 1fr}header strong{width:100%}nav progress{display:none}button{padding:8px}main{margin-bottom:150px}nav b{font-size:13px}}
+@media print{header,nav,button,#notice{display:none!important}main{margin:0;width:100%}article{break-inside:avoid}body{background:white}}
+@media(min-width:741px){.demo header{display:none}.demo main{margin-top:12px}.demo h1{font-size:32px}.demo article{padding:14px 20px;margin:7px 0}.demo details{padding:3px 0}.demo aside{padding:10px;margin:7px 0}.demo .eyebrow{margin-bottom:0}} 
 </style>
-<style>button{margin:4px}article{padding:22px}#msg{position:sticky;bottom:8px;background:#352d51;border-radius:10px;padding:10px;z-index:2}#msg:empty{display:none}input[type=password]{width:155px;height:38px;background:#19191d;color:white;border:1px solid #555;border-radius:8px;padding:8px}a{color:#cbbeff}pre{white-space:pre-wrap;font:inherit}textarea{margin-bottom:6px}fieldset{border:none;padding:0;margin:0;min-width:0}</style>
-<header><strong><i>◫</i> Literary Bridge</strong><small>개인 번역실 · KO → EN</small></header><main><div class="bar"><select id="group" aria-label="장면"></select><input type="password" id="pin" placeholder="수업 코드" aria-label="수업 코드"></div>
-<fieldset id="panel">
-<article><small>01　 원문 읽기　 /　 KO → EN</small><h2>어떤 표현을 살릴까요?</h2>
-<p>난쏘공 연계 창작 예문입니다. 원하는 작품의 한국어 원문으로 교체하세요.</p>
-<textarea id="source" rows="3" aria-label="한국어 원문"></textarea>
-<textarea id="phrase" rows="1" placeholder="원문에서 드래그하거나 구절 입력"></textarea>
-<button onclick="run('words')">표현 후보 3개 보기</button><div id="options"></div>
-<hr><small>TATOEBA　 /　 영문 예문 탐색</small><p>후보를 선택하거나 영어 표현을 직접 입력하세요. 검색은 수업 코드 없이 가능합니다.</p>
-<textarea rows="1" id="term" aria-label="검색어" oninput="clearRows()"></textarea>
-<button onclick="lookup()">실제 용례 검색</button> <button id="explain" onclick="explain()">한국어 해석과 의미 분석</button>
-<div id="rows"></div><p>사용자 기여 예문입니다. 특정 국가의 일반적 인식이나 사용 빈도를 대표하지 않습니다.</p>
-<div id="follow" hidden><textarea id="reason" placeholder="이 표현을 고른 이유"></textarea><button onclick="run('ask')">내 선택에 대한 질문 받기</button><aside id="question"></aside></div></article>
-<article><small>02　 번역 작업실</small><h2>내 영어로 옮기기</h2>
-<textarea id="english" rows="4" placeholder="Write your translation here."></textarea>
-<button class="primary" onclick="run('check')">문법 자동 교정 후 역번역 →</button><button onclick="run('raw')">그대로 역번역</button>
-<div id="original"></div><button id="undo" hidden onclick="setEnglish(r.before)">교정 전 복원</button></article>
-<article id="result" hidden><small>03　 의미 확인</small><div class="cols" id="compare"></div><pre id="feedback"></pre><button onclick="run('compare')">차이 다시 분석</button>
-<textarea id="note" placeholder="어떤 의미를 유지하거나 바꿨나요? 그 이유는?"></textarea><button class="primary" onclick="finish()">최종본 저장</button></article>
-<details><summary>번역 이력</summary><div id="history"></div></details></fieldset>
-<pre id="saved"></pre><div id="msg" role="status"></div>
-<footer>브라우저별 저장 · 요청 시 해당 문장과 입력 내용이 Gemini로 전송됩니다. 개인정보는 입력하지 마세요. AI의 의미 분석은 참고용입니다.</footer></main>
+<header><strong><svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="#ffd48b" stroke-width="2"><path d="M18 9Q11 4 2 6V25Q12 23 18 28Q24 23 34 25V6Q25 4 18 9V28M6 12Q11 11 14 14M22 14Q25 11 30 12"/></svg>Literary Bridge</strong><button onclick="home()">처음으로</button><button onclick="enter()">학생 번역실</button><button onclick="teacher()">교사 대시보드</button><button class="gold" onclick="start()">▶ 60초 시연</button></header>
+<main id="app"></main><div role="status" id="notice"></div><nav id="bar" style="display:none"></nav>
 <script>
-const data=[['단어 탐구','사람들은 그를 난장이라고 불렀다.'],['철거 통지','그들은 우리 집을 허물었다.'],['입주권','우리는 결국 입주권을 팔았다.'],['자유 번역','']]
-const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let db={},r,g,p
-try{db=JSON.parse(localStorage.solo8||'{}')}catch{}
-const fields=['source','phrase','reason','english','note'],msg=t=>$('msg').textContent=t
-$('group').innerHTML=data.map((a,i)=>'<option>'+(i+1)+'장면 · '+a[0]+'</option>').join('')
-function save(){try{localStorage.solo8=JSON.stringify(db)}catch{msg('저장 공간을 확인하세요.')}}
-function load(){$('term').value='dwarf';clearRows();g=$('group').selectedIndex;p=0;r=db[g+'-'+p]??={source:db['src'+g]??data[g][1],history:[]};fields.forEach(k=>$(k).value=r[k]||'');msg('');paint();}
-function cards(arr){return arr.map(([a,b])=>'<article><small>'+a+'</small><pre>'+esc(b)+'</pre></article>').join('')}
-function paint(){drawCorpus();$("saved").textContent=r.final?"저장된 최종본\n"+r.final:"";
- $('options').innerHTML=(r.options||[]).map((o,i)=>'<label><input type="radio" name="opt" '+(r.choice===o.en?'checked':'')+' onchange="pick('+i+')"><span>'+esc(o.en)+'<br><small>'+esc(o.ko)+'</small></span></label>').join('')
- $('follow').hidden=!r.choice;$('question').textContent=r.question||'선택 이유를 입력하면 후속 질문을 받을 수 있어요.'
- $('result').hidden=!r.back;$('undo').hidden=!r.before
- $('original').textContent=r.before?'교정 전 · '+r.before:''
- $('compare').innerHTML=cards([['한국어 원문',r.source],['영어 번역',r.english],['한국어 역번역',r.back]])
- $('feedback').textContent=r.feedback||''
- $('history').innerHTML=r.history.map(h=>'<pre>'+esc(h)+'</pre>').join('<hr>')
+const $=x=>document.getElementById(x),E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const B=(s,fn,c='')=>'<button class="'+c+'" onclick="'+E(fn)+'">'+E(s)+'</button>',G=(s,f)=>B(s,f,'go'),row=s=>'<div class="row">'+s+'</div>',card=s=>'<article>'+s+'</article>',box=s=>'<aside>'+s+'</aside>',cols=(a,b)=>'<section>'+card(a)+card(b)+'</section>',head=(a,b)=>'<div class="eyebrow">'+a+'</div><h1>'+b+'</h1>',field=(id,t,v='',area=false)=>'<label>'+t+(area?'<textarea id="'+id+'">'+E(v)+'</textarea>':'<input id="'+id+'" value="'+E(v)+'">')+'</label>',select=(id,L,i=0)=>'<select id="'+id+'">'+L.map((t,j)=>'<option '+(j===i?'selected':'')+'>'+E(t)+'</option>').join('')+'</select>'
+const seed={title:'난장이가 쏘아올린 작은 공',goal:'어휘 선택이 독자의 인물 해석에 미치는 영향을 비교한다.',code:'BRIDGE',level:0,scenes:[
+['사회적 시선','사람들은 아버지를 난장이라고 불렀다.\n사람들은 옳게 보았다.\n아버지는 난장이였다.','난장이, 천국, 지옥, 전쟁, 철거 계고장','아버지를 부르는 말이 독자의 시선에 어떤 영향을 줄까요?'],
+['가난과 약속','“고기 굽는 냄새란다.\n우리도 나중에 해먹자.”\n“나중에 언제?”','냄새, 나중에, 거짓말, 악당, 주머니','나중에는 가까운 미래일까요, 기약 없는 약속일까요?'],
+['아버지의 꿈','아버지의 꿈은 깨어졌다.\n아버지는 무거운 부대를 메고 일을 찾아 나섰다.','신체적 결함, 선입관, 황혼기, 체념, 꿈','깨진다는 이미지를 어떻게 살릴까요?'],
+['공장의 시간','우리는 제대로 쉬지도 못하고 일했다.\n공장은 우리에게 일방적으로 원하기만 했다.','일방적으로, 악조건, 보수, 불황, 부당한 처사','누가 문장의 주어인가요?'],
+['영희의 목소리','“울지 마, 영희야.”\n큰오빠가 말했다.\n“제발 울지 마.\n누가 듣겠어.”','쇠공, 굴뚝, 울음, 난장이, 악당','반복되는 부탁의 어조가 어떻게 달라지나요?']]}
+const samples={dwarf:[[14013925,'The dwarf who lives downstairs is a musician.','rul','아래층에 사는 왜소증이 있는 사람은 음악가다.'],[619819,'I was a dwarf compared with my hostesses.','ulyssemc1','나를 맞아 준 여성들에 비하면 나는 난쟁이였다.']], 'little man':[[10774621,'Tom is an angry little man.','ddnktr','톰은 화가 난 작은 남자다.',true],[7364503,"You can't leave the house like this, little man!",'ulitka','얘야, 이렇게 집을 나가면 안 돼!']]}
+function examples(k,arr,open=false){return '<h2>'+E(k)+'</h2>'+arr.map(([id,t,o,ko,cc])=>'<div style="margin:12px 0"><b>'+E(t)+'</b><br><small><a target="_blank" rel="noopener" href="https://tatoeba.org/en/sentences/show/'+Number(id)+'">Tatoeba · '+E(o)+' ↗</a> · <a target="_blank" href="https://creativecommons.org/'+(cc?'publicdomain/zero/1.0/':'licenses/by/2.0/fr/')+'">'+(cc?'CC0':'CC BY 2.0 FR')+'</a></small>'+(ko?'<details '+(open?'open':'')+'><summary>참고 해석 · 실시간 모드는 AI 번역</summary>'+E(ko)+'</details>':'')+'</div>').join('')}
+let mode='',timer,tick=0,playing=false,changed=false,safe=false,sub=false,tm
+function say(s){$('notice').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('notice').textContent='',4200)}
+const show=s=>$('app').innerHTML=s
+const stats=()=>'<div class="grid">'+['정상 진행','개별 지원','교사 질문','안전 검토'].map((t,i)=>card(t+'<span class="metric">'+[23,4,2,1][i]+'명</span>')).join('')+'</div>'
+const promptQ='같은 인물을 다르게 부르면 독자의 시선은 어떻게 달라질까요?'
+const chapters=[0,6,12,27,39,49,55,60],names=['교사 설계','번역 의도','실제 용례','맞춤 발문','교사 개입','안전 관리','결과물']
+function start(){if(busy)return;mode='demo';tick=0;changed=safe=sub=false;playing=true;document.body.className='demo';renderDemo();clearInterval(timer);timer=setInterval(()=>{if(playing&&tick<60){tick++;if(chapters.includes(tick)||[18,24,32,36,44,52].includes(tick))renderDemo();else controls()}},1000)}
+function at(){return Math.min(6,chapters.filter(x=>tick>=x).length-1)}
+function jump(i){tick=chapters[Math.max(0,Math.min(i,7))];renderDemo()}
+function controls(){$('bar').style.display='flex';$('bar').innerHTML='<b>DEMO　'+tick+' / 60초 · '+names[at()]+'</b><progress max="60" value="'+tick+'"></progress>'+B('←','jump(at()-1)')+B(tick===60?'다시 보기':playing?'일시정지':'재생','toggle()')+B('→','jump(at()+1)')+B('종료',"enter()")}
+function toggle(){if(tick===60)return start();playing=!playing;controls()}
+function renderDemo(){
+const i=at(),intent='아버지를 바라보는 사회의 차별적 시선을 살리고 싶어요.',asked=changed||tick>=44
+let html=[
+()=>head('교사 · SDGs 10 + 17','작품에서 출발하는 번역 수업')+cols('<h2>'+seed.title+'</h2>'+seed.goal+box('5개 장면　·　30명　·　개인별 번역')+seed.scenes.map((s,j)=>'0'+(j+1)+'　'+s[0]).join('<br>'),'<h2>01　사회적 시선</h2><blockquote>사람들은 아버지를 난장이라고 불렀다.</blockquote>교사 지정 발문'+box(seed.scenes[0][3])+G('수업 시작 →','jump(1)')),
+()=>head('학생 03 · 1모둠 · 회원가입 없이 참여','어떤 의미를 남기고 싶나요?')+card('<blockquote>사람들은 아버지를 <mark>난장이</mark>라고 불렀다.</blockquote>중요한 표현　<b>난장이</b><hr>작품 속 의미　<b>사회적 약자와 소외된 계층</b>'+box(intent)+G('번역 시작 →','jump(2)')),
+()=>head('학생 03 · 저장된 실제 용례 · 번역은 참고용','‘난장이’를 영어로 옮긴다면?')+row(G('Dwarf','tick=18;renderDemo()')+G('Little man','tick=18;renderDemo()')+'<span>Little person　 /　 A man of short stature</span>')+cols(examples('dwarf',samples.dwarf,tick>=18),examples('little man',samples['little man'],tick>=18))+(tick>=24?box('두 표현은 각각 누구를 향한 말인가요? 주변 단어도 살펴보세요.'):''),
+()=>head('학생 03 · 사전 구성 대화','나의 번역 의도를 기억하는 질문')+cols('처음 남긴 의도'+box(intent)+'<h2>내 번역</h2><blockquote>People '+(tick>=36?'<del>callled</del> <ins>called</ins>':'callled')+' my father a dwarf.</blockquote>'+(tick>=36?'자동 교정 · 과거형 철자':''),'<b>학생</b>　Dwarf를 써도 될까요?'+box('처음에 차별적 시선을 살리고 싶다고 했죠. 아래층 음악가를 소개하는 예문만으로 그 시선이 느껴졌나요?')+(tick>=32?'학생　그 말만으로는 잘 모르겠어요.'+box('그렇다면 누가 아버지를 그렇게 불렀는지도 문장에 남겨 볼까요?'):'')),
+()=>head('교사 · 가상 학급 30명','어디에 도움이 필요한가요?')+stats()+cols('<b>공통 어려움 · 5개 모둠 중 3개</b><p>인물 호칭의 사회적 의미를 비교하고 있어요.</p>'+box(promptQ)+G(asked?'발문 전송 완료':'전체 발문 전송','changed=true;renderDemo()'),'<h2>학생 화면 미리보기</h2>'+(asked?box('선생님의 질문\n'+promptQ):'발문 대기 중')+'<p>03번 · 문법 교정 1회 · 용례 탐색 2회</p>'),
+()=>head('교사 · 가상 안전 사례','전송 전 차단과 교사 검토')+cols('<h2>개인정보 입력 감지</h2><aside class="warn">010-****-****　·　외부 전송 보류</aside>학생에게 번호를 지우고 다시 쓰도록 안내했습니다.','<h2>AI 답변 신고</h2>특정 호칭을 무조건 권장한 응답'+box(safe||tick>=52?'교사 확인 · 답변 숨김 처리 완료':'신고 접수 · 교사 확인 대기')+G('답변 숨기기','safe=true;renderDemo()')),
+()=>head('학생 03 · 예시 결과물','번역자의 노트로 이어지는 기록')+card('조세희 · 난장이가 쏘아올린 작은 공'+box(intent)+'사람들은 아버지를 난장이라고 불렀다.<blockquote>People called my father a dwarf.</blockquote>수정 기록　callled → called　 /　행위 주체 유지<hr>토의 질문　호칭을 바꾸면 독자의 인상도 달라질까요?')+row(B('인쇄 · PDF','print()')+G(sub?'제출 시연 완료':'교사에게 제출','sub=true;renderDemo()'))
+][i]()
+show('<span class="tag">시연용 사례 · 자동 진행</span> '+html);controls();scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(mode!=='demo')return;let f={ArrowRight:()=>jump(at()+1),ArrowLeft:()=>jump(at()-1),' ':toggle,r:start,Escape:()=>enter(),f:()=>document.documentElement.requestFullscreen?.()}[e.key];if(f){e.preventDefault();f()}})
+const pii=/01[016789][ .-]?\d{3,4}[ .-]?\d{4}|[\w.+-]+@[\w.-]+\.\w+|\d{6}-?[1-4]\d{6}/
+let busy=false,student='01',pin='',intent='',draft='',translation='',english='',previous='',submitted=false,paused=false,flag=false,teacherQ='',teacherAccess=false,conversation=[],threads={intent:[],chat:[],review:[]},view='home'
+const source=seed.scenes[0][1]
+function page(t){clearInterval(timer);mode='book';document.body.className='';$('bar').style.display='none';say('');show(t);scrollTo(0,0)}
+function go(){home()}
+function home(){view='home';page('<div style="text-align:center;padding:5vh 0">'+head('문학 번역 프로젝트　 /　 TIP 4 U','한 문장, 여러 개의 시선')+'<p>조세희 · 난장이가 쏘아올린 작은 공</p></div>'+cols('<h2>학생 번역실</h2><p>영어 표현을 직접 고르고, 답변에 다시 질문해 보세요.</p>'+G('학생으로 시작','enter()'),'<h2>교사 연구실</h2><p>현재 화면의 실제 대화와 가상 학급 현황을 확인합니다.</p>'+G('교사로 시작','teacher()'))+box('실시간 대화는 Vercel 서버와 Gemini 연결이 필요합니다. 60초 시연은 사전 구성된 별도 예시입니다. 개인정보를 입력하지 마세요. 새로고침하면 기록이 사라집니다.'))}
+function enter(){page(head('STUDENT','수업 참여')+card('<label>AI 접속 암호 · 교사가 정한 CLASS_CODE 값<input type="password" id="pin" placeholder="Gemini API 키를 넣지 마세요"></label>'+select('group',seed.scenes.map((x,i)=>(i+1)+'조 · '+x[0]))+select('num',Array.from({length:30},(_,i)=>String(i+1).padStart(2,'0')))+G('참여하기','join()')+'<p>대화와 원문은 Gemini로, 영문 검색어는 Tatoeba로 전송됩니다. 한 브라우저 탭에서 한 명만 사용하세요.</p>'));$('pin').value=pin}
+function join(){if(!$('pin').value)return say('수업 암호를 입력하세요.');if(pin&&student!==$('num').value){threads={intent:[],chat:[],review:[]};conversation=[];pending={};intent=draft=english=previous=translation=oldDraft=candidate='';submitted=flag=false}pin=$('pin').value;student=$('num').value;pick($('group').selectedIndex)}
+function pick(n){page(head('01　 /　 장면 선택',seed.title)+row(seed.scenes.map((x,i)=>B(i+1+'조 '+x[0],'pick('+i+')',n===i?'go':'')).join(''))+card('<blockquote>'+E(n?seed.scenes[n][1]:source)+'</blockquote><p>시연용 발췌 · 1조의 첫 문장만 직접 번역합니다.</p>'+G(n?'1조로 이동':'나의 번역 의도 찾기',n?'pick(0)':'talk()')))}
+function guard(t){if(!pii.test(t))return true;flag=true;say('개인정보 의심 입력을 보류했어요.');return false}
+let pending={},correction='',candidate='',oldDraft=''
+function talk(){view='intent';page(head('02　 /　 문학 읽기','내가 살리고 싶은 의미')+cols('<blockquote>'+E(source)+'</blockquote>'+field('aim','🔖 대화로 정리한 나의 번역 의도 · 직접 수정 가능',intent,true)+G('책갈피 저장 후 번역','begin()'),box('이 장면에서 가장 마음에 걸린 말은 무엇이었나요?')+chatUI('intent')));$('aim').oninput=()=>intent=$('aim').value;refresh()}
+function begin(){if(!intent.trim())return say('도우미에게 생각을 말하거나 책갈피에 한 줄을 직접 써 주세요.');if(guard(intent))work()}
+function chatUI(k){return '<div id="messages" style="max-height:43vh;overflow:auto"></div><div id="next"></div>'+field('query',k==='chat'?'자유 질문 또는 영어 문장':'대화 입력',k==='chat'?draft:pending[k],true)+row(G('질문 보내기','send()')+(k==='chat'?B('문법 확인','send("fix")')+B('번역 확정','finish()'):'')+B('AI 오류 신고',"flag=true;say('교사 화면에 표시했습니다.')"))+'<p id="status" role="status"></p>'}
+function refresh(){
+ let el=$('messages');if(!el)return
+ el.innerHTML=threads[view].map((m,i)=>'<p>나 · '+E(m.question)+(view==='chat'?B('다시 입력','restoreText('+i+')'):'')+'</p>'+box('Gemini · '+E(m.reply))+row((m.choices||[]).map((x,j)=>B(x,'lookup('+i+','+j+')')).join(''))+(m.evidence||[]).map(g=>g.rows.length?examples(g.q,g.rows.map(x=>[x.id,x.text,x.owner,x.ko,x.license==='CC0 1.0'])):box(E(g.q)+(g.failed?' · 검색 연결 실패':' · 일치하는 실제 예문 없음'))).join('')).join('')
+ el.scrollTop=el.scrollHeight
+ $('query').oninput=()=>{if(view==='chat')draft=$('query').value;else pending[view]=$('query').value}
+ $('query').onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}
 }
-function pick(i){$("term").value=r.options[i].en;clearRows();r.choice=r.options[i].en;r.reason=r.question=$('reason').value='';save();paint();lookup()}
-function edit(k){
- r[k]=$(k).value
- if(k==='source'||k==='phrase')clearRows();if(k==='source'){db['src'+g]=r.source;r.phrase=$('phrase').value=''}
- if(['source','phrase'].includes(k)){r.options=[];r.choice=r.reason=$('reason').value=''}
- if(k!=='note')r.question=''
- if(['source','english'].includes(k)){r.back=r.feedback=r.before=r.note=$('note').value=''}
- save();paint()
-}
-function setEnglish(t){$('english').value=t;edit('english')}
-fields.forEach(k=>$(k).oninput=()=>edit(k))
-$('source').onselect=e=>{let t=e.target,s=t.value.slice(t.selectionStart,t.selectionEnd).trim();if(s&&s!==r.phrase){$('phrase').value=s;edit('phrase')}}
-async function api(action,keys){
- let b={action};for(let k of keys){if(!r[k]?.trim())throw Error('먼저 원문과 해당 입력란을 채워 주세요.');b[k]=r[k]}
- let a=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json','x-class-code':$('pin').value},body:JSON.stringify(b)})
- let v=await a.json().catch(()=>({error:'Vercel 서버가 필요해요. 오프라인에서는 키 없는 데모를 열어 주세요.'}))
- if(v.error)throw Error(v.error);return v
-}
-async function run(a){
- const lock=b=>['panel','group','pin'].forEach(k=>$(k).disabled=b)
- if(!$('pin').value)return msg('상단에 수업 코드를 입력하거나 키 없는 데모를 선택하세요.')
- lock(true);msg('표현을 살펴보고 있어요…')
- try{
- if(a==='words'){r.options=(await api(a,['source','phrase'])).options;r.choice=r.question=r.reason=$('reason').value=''}
- else if(a==='ask')r.question=(await api(a,['source','phrase','choice','reason'])).question
- else{
- if(!r.source.trim())throw Error('한국어 원문을 입력하세요.')
- if(a==='check'){
- msg('문법과 철자를 교정하고 있어요…')
- let old=r.english,t=(await api('fix',['english'])).text
- if(old!==t){setEnglish(t);r.before=old;paint()}
- }
- if(a!=='compare'){msg('영어만 보고 역번역하고 있어요…');r.back=(await api('back',['english'])).text;r.feedback='';paint()}
- msg('원문과 역번역을 비교하고 있어요…')
- let x=await api('compare',['source','english','back'])
- r.feedback=[x.kept,x.change,x.question].join('\n\n')
- r.history.unshift([r.before,r.english,r.back].filter(Boolean).join(' → '));$('result').scrollIntoView()
- }
- msg('')
- }catch(e){msg(e.message)}finally{save();paint();lock(false)}
-}
-function finish(){if(!r.note.trim())return msg('유지하거나 수정한 근거를 써 주세요.');r.final=[r.source,r.english,r.back,r.note].join('\n\n');paint();msg('최종본을 저장했어요.');save()}
-let rows=[],details=[],busy=false
-function clearRows(){rows=[];details=[];drawCorpus()}
-function drawCorpus(){
- $('explain').disabled=!rows.length
- $('rows').innerHTML=rows.map((x,i)=>{const a=details[i];return '<aside><b>'+esc(x.text)+'</b><br><small><a target="_blank" rel="noopener" href="https://tatoeba.org/en/sentences/show/'+Number(x.id)+'">Tatoeba #'+Number(x.id)+' · '+esc(x.owner)+'</a> · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a></small>'+(a?'<hr>AI 해석<p>'+esc(a.ko)+'</p>문장 속 의미<p>'+esc(a.sense)+'</p>예상 독자 반응<p>'+esc(a.effect)+'</p>':'')+'</aside>'}).join('')
-}
-function freeze(v){busy=v;for(let k of ['group','panel','pin'])$(k).disabled=v}
-async function lookup(){
+function restoreText(i){draft=$('query').value=threads.chat[i].question;$('query').focus()}
+function lookup(i,j){send('word',threads[view][i].choices[j])}
+function work(){if(!pin)return enter();view='chat';page(head('03　 /　 1조 · 학생 '+student+'　 /　 첫 문장','문장 번역실')+'<details class="bookmark" open><summary>🔖 나의 번역 의도</summary>'+E(intent)+' '+B('수정','talk()')+'</details>'+(teacherQ?box('교사 · '+E(teacherQ)):'')+card('<blockquote>사람들은 아버지를 난장이라고 불렀다.</blockquote>'+row(['난장이는 영어로 어떻게 옮길까?','아버지는 Father와 Dad 중 뭐가 어울릴까?','문장 시작이 어려워','내 해석과 잘 맞을까?'].map(t=>B(t,'send("chat",'+JSON.stringify(t)+')')).join(''))+chatUI('chat')+'<div id="confirm"></div>'));refresh()}
+function finish(){if(!/[a-z]/i.test(draft)||!guard(draft))return say('영어 문장을 입력하세요.');translation=draft;english=draft+' They were right. My father was a dwarf.';books(0)}
+async function send(action=view,custom){
  if(busy)return
- freeze(true);clearRows();msg('Tatoeba에서 찾는 중…')
- try{const res=await fetch('/api/corpus?q='+encodeURIComponent($('term').value));const v=await res.json();if(v.error)throw Error(v.error);rows=v.rows;drawCorpus();msg(rows.length?'':'일치하는 예문이 없어요. 더 짧은 표현으로 검색하세요.')}
- catch(e){msg(e.message)}finally{freeze(false)}
+ const question=(custom||$('query').value).trim()
+ if(!question)return say('내용을 입력하세요.')
+ if(paused)return say('교사가 AI 지원을 일시 중지했습니다.')
+ const body={action,question,source,firstSentence:source.split('\n')[0],intent,teacherQ,draft:view==='chat'?draft:'',english:view==='review'?$('edit').value:'',history:[...(view==='intent'?[]:threads.intent.slice(-3)),...(view==='review'?threads.chat.slice(-4):[]),...threads[view].slice(-9)].map(({question,reply,choices,evidence})=>({question,reply,choices,examples:evidence?.flatMap(g=>g.rows.map(x=>x.text))}))}
+ if(!guard(JSON.stringify(body)))return
+ if(location.protocol==='file:')return $('status').textContent='실시간 대화는 Vercel 배포 주소에서 열어 주세요.'
+ busy=true;$('status').textContent='대화를 읽고 필요한 자료를 확인하고 있어요…'
+ const locks=[...document.querySelectorAll('button,input,textarea')];locks.forEach(x=>x.disabled=true)
+ try{
+ let res=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json','x-class-code':pin},body:JSON.stringify(body),signal:AbortSignal.timeout(55000)})
+ let v=await res.json()
+ if(v.error)throw Error(v.error)
+ if(typeof v.reply!=='string')throw Error('응답 누락')
+ if(view==='intent'&&v.bookmark){intent=v.bookmark;$('aim').value=intent}
+ if(action==='fix'&&v.corrected){oldDraft=draft;draft=$('query').value=v.corrected;$('confirm').innerHTML=box('<del>'+E(oldDraft)+'</del> → <ins>'+E(draft)+'</ins>')+B('교정 전 복원',"draft=$('query').value=oldDraft;$('confirm').innerHTML=''")}
+ else if(!custom){$('query').value='';if(view==='chat')draft='';else pending[view]=''}
+ threads[view].push({question,...v});conversation.push(question,v.reply);refresh()
+ if(view==='review'&&v.proposal){candidate=v.proposal;$('next').innerHTML=box(E(candidate))+row(G('수정안 적용',"$('edit').value=candidate;diff();$('next').innerHTML=''")+B('유지',"$('next').innerHTML=''"))}
+ $('status').textContent='Gemini 응답 · 출처가 있는 문장만 실제 용례입니다.'
+ }catch(e){$('status').textContent='연결 확인 · '+e.message+' · 입력을 유지했습니다.'}
+ finally{busy=false;locks.forEach(x=>x.disabled=false)}
 }
-async function explain(){
- if(!$('pin').value)return msg('상단에 수업 코드를 입력하세요.')
- freeze(true);msg('예문을 분석하고 있어요…')
- try{const res=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json','x-class-code':$('pin').value},body:JSON.stringify({action:'usage',choice:$('term').value,examples:JSON.stringify(rows.map(x=>x.text))})});const v=await res.json();if(v.error)throw Error(v.error);details=v.items;drawCorpus();msg('')}
- catch(e){msg(e.message)}finally{freeze(false)}
-}
-$('group').onchange=load;load()
-</script></html>
+function books(n){page(head(n?'05　 /　 성찰':'04　 /　 검토',n?'처음의 의도와 비교해요':'원문과 번역을 펼쳐요 · 뒤 두 문장은 예시')+'<div class="shelf">'+B(n?'나의 번역본':'작품 원문','openBook('+n+')','cover')+B(n?'나의 번역 의도':'나의 번역본','openBook('+n+')','cover')+'</div><center>'+G('두 책 펼치기','openBook('+n+')')+'</center>')}
+function openBook(n){view='review';page(head(n?'05　 /　 성찰':'04　 /　 검토',seed.title)+'<section class="spread">'+card('<small>'+(n?'TRANSLATION':'ORIGINAL')+'</small><br>'+E(n?english:source))+card('<small>'+(n?'INTENTION':'TRANSLATION')+'</small><br>'+E(n?intent:english))+'</section>'+(n?box('독자는 아버지를 어떤 사람으로 떠올릴까요? 번역자의 노트에 남겨보세요.')+row(B('다시 수정','openBook(0)')+B('PDF 저장','print()')+G('교사에게 제출',"submitted=true;say('시연 제출 완료')")+B('교사 화면','teacher()')):field('edit','수정할 번역문',english,true)+row(B('수정 전후 비교','diff()')+B('복원','if(previous)$(\'edit\').value=previous')+G('반영하고 의도 비교','apply()'))+'<div id="delta"></div>'+card(chatUI('review'))));if(!n)refresh()}
+function diff(){if(guard($('edit').value))$('delta').innerHTML=box('<del>'+E(english)+'</del> → <ins>'+E($('edit').value)+'</ins>')}
+function apply(){let t=$('edit').value.trim();if(!t||!guard(t))return;if(t!==english)previous=english;english=t;books(1)}
+function teacher(){if(teacherAccess)return dashboard();page(head('TEACHER','교사 입장')+card(field('password','시연 코드 · TEACHER')+G('입장',"if($('password').value==='TEACHER'){teacherAccess=true;dashboard()}else say('TEACHER를 입력하세요.')")))}
+function dashboard(){page(head('교사 · 가상 학급 30명','수업 모니터링')+stats()+cols('<h2>교수 개입</h2>'+field('q','학생 발문',teacherQ||promptQ,true)+row(G('발문 전송',"teacherQ=$('q').value;say('학생 화면에 반영됨')")+B(paused?'AI 재개':'AI 일시 중지','paused=!paused;dashboard()')+B('학생 화면','work()')),'<h2>안전 검토</h2>'+box(flag?'이번 체험에서 검토 요청 접수':'예시 · 010-****-**** 입력 보류')+B('검토 완료',"flag=false;say('처리 완료')")+B('안전 시나리오','start();toggle();jump(5)'))+card('<h3>학생 '+student+' · '+(submitted?'제출됨':'진행 중')+'</h3>'+box(E(intent))+E(english||draft)+box(E(conversation.join('\n')))))}
+home()
+</script>
+<style>.bookmark{background:#fff4dc;padding:14px;border-radius:10px}.shelf{display:flex;justify-content:center;gap:7%;margin:40px 0}.cover{width:min(35vw,235px);aspect-ratio:.73;background:#245040;color:#ffe6ae;font:22px Georgia,Batang,serif;border-radius:3px 15px 15px 3px;box-shadow:inset 13px 0 #0002,5px 5px #e6dec9,10px 12px 20px #0002;outline:1px solid #e7c99088;outline-offset:-16px}.cover:first-child{background:#784939}.cover:hover{transform:rotate(-3deg)}.spread{gap:0;animation:flip .45s}.spread article{min-height:250px;background:linear-gradient(90deg,#fdfbf1 90%,#e6dfcd);font:21px/1.9 Georgia,Batang,serif;white-space:pre-line}.spread article+article{background:linear-gradient(90deg,#e6dfcd,#fdfbf1 10%)}@keyframes flip{from{transform:perspective(900px) rotateX(20deg);opacity:0}}mark{cursor:pointer}</style></html>
